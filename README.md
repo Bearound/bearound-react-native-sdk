@@ -376,6 +376,30 @@ feature behaves the same.
 >
 > Check the outcome in the payload: `device.permissions.backgroundLocation`.
 
+**Do you need background location?**
+
+| Your goal | Background location (Android) / Always (iOS) |
+|---|---|
+| Beacon detection with the app open, in the background or closed | Not needed on Android 12+: it runs on `BLUETOOTH_SCAN`. On iOS, Always adds the wake-up of a closed app |
+| Device location and Wi-Fi observations while the app is open | Not needed: foreground location covers it |
+| Device location and Wi-Fi observations while the app is in the background or closed | Needed |
+
+**What the user sees.**
+
+- **Android 11 and above:** this permission has no dialog. The system opens your app's
+  Location permission page in Settings, the user selects "Allow all the time" and returns
+  to your app. On Android 10 the option appears in the permission dialog itself.
+- **iOS:** the Always level is presented by the system as a prompt.
+
+**When to ask.** Because the Android request takes the user out of your app, keep it out
+of the first-launch permission sequence:
+
+- Ask from the feature that benefits from it (for example, when the user turns on in-store
+  offers), after foreground location has been granted.
+- Show your own screen first, explaining why and telling the user to pick "Allow all the
+  time" on the next page. Google Play expects this in-app disclosure for background location.
+- Treat it as an upgrade: beacon detection keeps working when the user skips it.
+
 ## Presence heartbeat
 
 Until 3.8.0 a device that saw no beacon and no other SDK device stayed silent, and the
